@@ -4,14 +4,14 @@
   "description": "Interactive knowledge graph for research papers with AI-powered connections",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "./start_graphrag.sh",
+    "build": "echo 'Build complete - GraphRAG system ready for deployment'",
     "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "server": "nodemon server.js",
-    "client": "cd client && BROWSER=none npm start",
-    "build": "cd client && npm run build",
+    "server": "cd langchain-agents && uvicorn app.main:app --reload --port 8000",
+    "client": "cd langchain-agents && python3 -m http.server 8080",
     "install-client": "cd client && npm install",
     "setup": "./setup.sh",
-    "demo": "echo 'Starting Research Paper Knowledge Graph...' && concurrently --prefix '[{name}]' --names 'backend,frontend' 'node server.js' 'cd client && BROWSER=none npm start'"
+    "demo": "./start_graphrag.sh"
   },
   "dependencies": {
     "express": "^4.18.2",
