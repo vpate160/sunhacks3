@@ -24,6 +24,17 @@
       "dest": "langchain-agents/app/main.py"
     },
     {
+      "src": "/old",
+      "dest": "langchain-agents/app/main.py"
+    },
+    {
+      "src": "/",
+      "status": 301,
+      "headers": {
+        "Location": "/new"
+      }
+    },
+    {
       "src": "/(.*)",
       "dest": "langchain-agents/app/main.py"
     }

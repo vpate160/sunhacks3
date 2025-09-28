@@ -4382,6 +4382,13 @@ async def get_ui():
     return HTMLResponse(content=html_content)
 
 
+@app.get("/old", response_class=HTMLResponse)
+async def old_interface():
+    """Serve the original GraphRAG interface"""
+    # This will serve the same content as the root route
+    return await root()
+
+
 if __name__ == "__main__":
     import uvicorn
     

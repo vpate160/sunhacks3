@@ -4,3 +4,4 @@ node_modules/
 *.log
 client/build/
 client/node_modules/
+.vercel
