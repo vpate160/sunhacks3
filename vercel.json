@@ -2,10 +2,6 @@
   "version": 2,
   "builds": [
     {
-      "src": "langchain-agents/graphrag_test.html",
-      "use": "@vercel/static"
-    },
-    {
       "src": "langchain-agents/app/main.py",
       "use": "@vercel/python"
     }
@@ -24,8 +20,12 @@
       "dest": "langchain-agents/app/main.py"
     },
     {
+      "src": "/new",
+      "dest": "langchain-agents/app/main.py"
+    },
+    {
       "src": "/(.*)",
-      "dest": "langchain-agents/graphrag_test.html"
+      "dest": "langchain-agents/app/main.py"
     }
   ],
   "env": {

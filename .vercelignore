@@ -1,0 +1,22 @@
+# Ignore unnecessary files for deployment
+.git
+.venv
+__pycache__
+*.pyc
+.env.example
+node_modules
+.DS_Store
+*.log
+test-*
+check-status.sh
+setup.sh
+start-app.sh
+start_graphrag.sh
+client/
+utils/
+static/
+graphrag_interface_handoff.html
+index.html
+server.js
+package-lock.json
+SB_publication_PMC.csv
