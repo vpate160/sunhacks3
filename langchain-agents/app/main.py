@@ -16,27 +16,44 @@ load_dotenv()
 if os.getenv("GEMINI_API_KEY") and not os.getenv("GOOGLE_API_KEY"):
     os.environ["GOOGLE_API_KEY"] = os.getenv("GEMINI_API_KEY")
 
-# Import our agents
+# Import our agents with better error handling
+langchain_available = False
+gemini_available = False
+paper_db_available = False
+
+# Try to import Gemini first (this is what we need for the test)
 try:
-    from agents_new import create_agent, LangChainResearchAgent
-    from tools import research_tools
-    from gemini_agent import create_gemini_agent, GeminiResearchAgent
-    from paper_database import get_paper_database, search_research_papers, get_topic_analysis, get_database_stats
-    langchain_available = True
+    from .gemini_agent import create_gemini_agent, GeminiResearchAgent
     gemini_available = True
-    paper_db_available = True
+    print("✅ Gemini API loaded successfully")
 except ImportError as e:
-    # Fallback for when dependencies aren't installed yet
-    print(f"Some dependencies not installed: {e}")
-    print("Run 'uv sync' to install all dependencies.")
-    create_agent = None
-    paper_db_available = False
-    LangChainResearchAgent = None
-    research_tools = []
+    print(f"⚠️  Gemini not available: {e}")
     create_gemini_agent = None
     GeminiResearchAgent = None
-    langchain_available = False
-    gemini_available = False
+
+# Try to import paper database
+try:
+    from .paper_database import get_paper_database, search_research_papers, get_topic_analysis, get_database_stats
+    paper_db_available = True
+    print("✅ Paper database loaded successfully")
+except ImportError as e:
+    print(f"⚠️  Paper database not available: {e}")
+    get_paper_database = None
+    search_research_papers = None
+    get_topic_analysis = None
+    get_database_stats = None
+
+# Try to import LangChain agents (optional)
+try:
+    from .agents_new import create_agent, LangChainResearchAgent
+    from .tools import research_tools
+    langchain_available = True
+    print("✅ LangChain agents loaded successfully")
+except ImportError as e:
+    print(f"⚠️  LangChain agents not available: {e}")
+    create_agent = None
+    LangChainResearchAgent = None
+    research_tools = []
 
 
 app = FastAPI(title="Research Assistant Agents", version="1.0.0")

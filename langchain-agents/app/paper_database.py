@@ -32,8 +32,24 @@ class SpaceBiologyPaperDB:
     def __init__(self, csv_path: str = None):
         """Initialize with CSV file path"""
         if csv_path is None:
-            # Default path relative to the project root
-            csv_path = "/Users/shashikantnanda/sunhacks/SB_publication_PMC.csv"
+            # Auto-detect CSV path - works on any system
+            import os
+            current_dir = os.path.dirname(os.path.abspath(__file__))
+            project_root = os.path.dirname(os.path.dirname(current_dir))
+            csv_path = os.path.join(project_root, "SB_publication_PMC.csv")
+            
+            # Fallback paths for different project structures
+            fallback_paths = [
+                os.path.join(current_dir, "..", "..", "SB_publication_PMC.csv"),
+                os.path.join(current_dir, "SB_publication_PMC.csv"),
+                "SB_publication_PMC.csv"
+            ]
+            
+            if not os.path.exists(csv_path):
+                for fallback in fallback_paths:
+                    if os.path.exists(fallback):
+                        csv_path = fallback
+                        break
         
         self.csv_path = csv_path
         self.papers: List[Paper] = []
