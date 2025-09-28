@@ -2258,18 +2258,10 @@ async def rag_concept_exploration(concept: str):
     """Compatibility endpoint for React client concept exploration"""
     try:
         if paper_db_available:
-            db = get_paper_database()
-            papers = db.get_papers_by_topic(concept, max_results=15)
+            papers = search_research_papers(concept, 15)
             
-            # Convert Paper objects to dictionaries for compatibility
-            paper_list = []
-            for paper in papers:
-                paper_list.append({
-                    'title': paper.title,
-                    'link': paper.link,
-                    'pmc_id': paper.pmc_id,
-                    'source': 'Space Biology Database'
-                })
+            # Papers are already dictionaries from search_research_papers
+            paper_list = papers
         else:
             paper_list = []
         
